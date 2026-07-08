@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 
 public record Transaction (
         int step,
-        PaymentType type,
+        TrnsactionType type,
         BigDecimal amount,
         Customer customerOrig,
         Customer customerDest,
