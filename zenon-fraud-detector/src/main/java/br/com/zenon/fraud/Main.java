@@ -1,9 +1,7 @@
 import br.com.zenon.fraud.dto.Customer;
-import br.com.zenon.fraud.dto.TrnsactionType;
 import br.com.zenon.fraud.dto.Transaction;
+import br.com.zenon.fraud.dto.TrnsactionType;
 import br.com.zenon.fraud.ingest.TransactionIngestor;
-
-import java.math.BigDecimal;
 
 void main() {
 
@@ -40,7 +38,15 @@ void main() {
     IO.println("----------------------------------------------------------------------------------------");
 
     TransactionIngestor ingestor = new TransactionIngestor();
-    List<Transaction> transactions = ingestor.ingest("data/PS_20174392719_1491204439457_log 2.csv");
+    List<Transaction> transactions = ingestor.ingest("data/dados.csv");
     IO.println(transactions.size());
     transactions.stream().limit(10).forEach(IO::println);
+
+
+    IO.println("[BAD_DATA]-------------------------------------------------------------------------------------");
+
+    List<Transaction> transactionsErros = ingestor.ingest("data/paysim_with_bad_data.csv");
+    IO.println(transactionsErros.size());
+    transactionsErros.forEach(IO::println);
+
 }

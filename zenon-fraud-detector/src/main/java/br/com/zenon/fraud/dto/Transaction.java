@@ -2,7 +2,7 @@ package br.com.zenon.fraud.dto;
 
 import java.math.BigDecimal;
 
-public record Transaction (
+public record Transaction(
         int step,
         TrnsactionType type,
         BigDecimal amount,
@@ -11,4 +11,8 @@ public record Transaction (
         boolean isFraud,
         boolean isFlaggedFraud
 ) {
+
+    public Transaction {
+        if (step <= 0) throw new IllegalArgumentException(String.format("Steps must be positive: %s", step));
+    }
 }
