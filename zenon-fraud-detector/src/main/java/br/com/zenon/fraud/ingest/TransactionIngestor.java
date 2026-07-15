@@ -12,13 +12,15 @@ import java.util.Optional;
 
 public class TransactionIngestor {
 
+    public static final int DATA_LIMIT_SIZE = 50_000;
+
     public List<Transaction> ingest(String fileName) {
         Path path = Path.of(fileName);
         try {
             List<String> lines = Files.readAllLines(path);
             return lines.stream()
                     .skip(1)
-                    .limit(1000)
+                    .limit(DATA_LIMIT_SIZE)
                     .map(this::parseTransaction)
                     .filter(Optional::isPresent)
                     .map(Optional::get)

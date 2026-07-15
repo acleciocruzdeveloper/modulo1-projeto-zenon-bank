@@ -2,8 +2,11 @@ import br.com.zenon.fraud.dto.Customer;
 import br.com.zenon.fraud.dto.Transaction;
 import br.com.zenon.fraud.dto.TrnsactionType;
 import br.com.zenon.fraud.ingest.TransactionIngestor;
+import br.com.zenon.fraud.utils.FraudAnalyzer;
 
 void main() {
+
+
 
     Customer customerOrg = new Customer("C1231006815", new BigDecimal("170136.00"),
             new BigDecimal("160296.36"));
@@ -39,14 +42,20 @@ void main() {
 
     TransactionIngestor ingestor = new TransactionIngestor();
     List<Transaction> transactions = ingestor.ingest("data/dados.csv");
-    IO.println(transactions.size());
-    transactions.stream().limit(10).forEach(IO::println);
 
+    IO.println("Quantidade de dados dentro de ingest: " + transactions.size());
 
-    IO.println("[BAD_DATA]-------------------------------------------------------------------------------------");
+    IO.println("-----------------------------------ANALISADOR DE FRAUDES---------------------------------------");
+    FraudAnalyzer fraudAnalyzer = new FraudAnalyzer(transactions);
 
-    List<Transaction> transactionsErros = ingestor.ingest("data/paysim_with_bad_data.csv");
-    IO.println(transactionsErros.size());
-    transactionsErros.forEach(IO::println);
+    fraudAnalyzer.countFrauds();
+
+    fraudAnalyzer.returnsHigherValueFrauds();
+
+    fraudAnalyzer.returnsNamesCustomerOrigWithFrauds(5);
+
+    fraudAnalyzer.calcTotalFraudsLost();
+
+    fraudAnalyzer.countTotalTypeFrauds();
 
 }
