@@ -2,11 +2,12 @@ import br.com.zenon.fraud.dto.Customer;
 import br.com.zenon.fraud.dto.Transaction;
 import br.com.zenon.fraud.dto.TrnsactionType;
 import br.com.zenon.fraud.ingest.TransactionIngestor;
+import br.com.zenon.fraud.repository.TransactionListRepository;
+import br.com.zenon.fraud.repository.TransactionRepository;
 import br.com.zenon.fraud.utils.FraudAnalyzer;
+import br.com.zenon.fraud.utils.TransactionUtils;
 
 void main() {
-
-
 
     Customer customerOrg = new Customer("C1231006815", new BigDecimal("170136.00"),
             new BigDecimal("160296.36"));
@@ -57,5 +58,31 @@ void main() {
     fraudAnalyzer.calcTotalFraudsLost();
 
     fraudAnalyzer.countTotalTypeFrauds();
+
+    IO.println("-----------------------------------BENCHMARK---------------------------------------");
+
+    TransactionRepository repository;
+    repository = new TransactionListRepository(transactions);
+
+    var originName = "C666654362";
+
+    long startTime = System.nanoTime();
+    repository.findByOrigName(originName)
+            .ifPresentOrElse(IO::println, () -> IO.println("Transação não encontrada: " + originName));
+
+    long endTime = System.nanoTime();
+    IO.println("Tempo de processamento para List(ms): " + (endTime - startTime) / 1_000_000.0);
+
+    repository = new TransactionUtils(transactions);
+    var originNameMap = "C12345";
+
+    long startTimeMap = System.nanoTime();
+    repository.findByOrigName(originName)
+            .ifPresentOrElse(IO::println, () -> IO.println("Transação não encontrada: " + originNameMap));
+
+    long endTimeMap = System.nanoTime();
+    IO.println("Tempo de processamento para Map(ms): " + (endTimeMap - startTimeMap) / 1_000_000.0);
+
+
 
 }
